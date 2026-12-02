@@ -122,6 +122,23 @@ const projects = [
   },
   {
     index: "08",
+    title: "MyMeals NUHS",
+    logo: "./logos/nuhs.png",
+    logoWidth: 600,
+    logoHeight: 442,
+    mark: "markTall",
+    badge: "In UAT",
+    link: null,
+    type: "Patient meal ordering · iPadOS",
+    period: "Sep 2026 – Present",
+    start: "2026-09",
+    role: "Sole iPadOS Engineer · End-to-end delivery, in UAT",
+    summary:
+      "Building the MyMeals patient meal ordering iPad app for NUHS end to end, covering the NUHS brand theme, onboarding, diet choices, meal and companion ordering, and feedback flows, delivered through successive UAT builds.",
+    tags: ["iPadOS", "Swift", "VIPER", "Healthcare"],
+  },
+  {
+    index: "09",
     title: "Restaurant POS",
     logo: null,
     logoWidth: 0,
@@ -215,7 +232,10 @@ const services = [
 
 const FEATURED_COUNT = 2;
 
-const shipped = projects.filter((project) => project.logo && project.badge !== "In development");
+// Badges for products that are not yet in production. They stay out of the "Shipped to production" line.
+const UNRELEASED_BADGES = ["In development", "In UAT"];
+
+const shipped = projects.filter((project) => project.logo && !UNRELEASED_BADGES.includes(project.badge));
 
 const whatsappLink =
   "https://wa.me/6281510822471?text=Hi%20Armadi%2C%20I%20would%20like%20to%20discuss%20a%20project.";

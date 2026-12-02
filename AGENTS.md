@@ -88,6 +88,19 @@ Use these facts as the source of truth. Preserve the distinctions between joinin
 - The card uses the official app icon (`kachimen.png`, `markIcon`), taken from the client repository's AppIcon and matching the App Store artwork.
 - No experience timeline row: the engagement's employer is not documented, the same as SingHealth EMOS v4.
 
+### MyMeals NUHS
+
+- Product: MyMeals NUHS, a patient meal ordering iPad app for NUHS (National University Health System, Singapore) institutions.
+- Do not describe it as adapted from, based on, or sharing a platform with SingHealth EMOS v4. Armadi asked for the two cards to stand on their own.
+- Project period: September 2026 to present, taken from the client repository's git history.
+- Role: Sole iPadOS Engineer; end-to-end delivery. Armadi is the only committer on the iOS repository.
+- Status: in UAT (staging builds), not yet in production. Badge: "In UAT". It is excluded from the "Products shipped" hero metric and the "Shipped to production" line until it goes live; then change the badge to "Enterprise" and raise the count.
+- Contributions: NUHS brand theme and assets, patient onboarding, diet choices, meal and companion ordering, own meal (BYOF) handling, and feedback flows, iterated through UAT builds.
+- Internal enterprise app with no public App Store listing. Do not fabricate a link.
+- Do not publish backend endpoints, environments, signing or distribution details, patient data handling specifics, or the vendor and distribution partner names found in the client repositories.
+- The card uses the official NUHS corporate logo (`nuhs.png`, `markTall`), taken from the app's own splash asset with the white background made transparent.
+- No experience timeline row: the employer is not documented, the same as SingHealth EMOS v4.
+
 ### Restaurant POS (unnamed client)
 
 - Project period: September 2026 to present. Active development, not released.
@@ -95,7 +108,7 @@ Use these facts as the source of truth. Preserve the distinctions between joinin
 - Product: a point of sale iPad application for a restaurant client.
 - The client is deliberately unnamed and the card carries no client logo. Armadi chose to anonymize it because the app is unreleased and the engagement is active. Do not add the client name, the client logo, a location, or a store link unless Armadi explicitly says the client has approved being named.
 - Do not invent technical details for this card. Only architecture, implementation, and release readiness ownership are documented.
-- Badge: "In development". This is the only card that is not a shipped product, so it is excluded from the "Products shipped" hero metric.
+- Badge: "In development". It is not a shipped product, so it is excluded from the "Products shipped" hero metric.
 - Because it has no logo, its `logo` is `null` and its `mark` is `markGlyph`, which renders an inline abstract tablet illustration instead of an `<img>`. Reuse this pattern for any future anonymized or logo-less project rather than drawing a stand-in brand mark.
 - No experience timeline row is added for this engagement, the same way SingHealth EMOS v4 is not attributed to a company row.
 
@@ -108,7 +121,7 @@ Verified via the iTunes Search API. Use these exact URLs when linking project ca
 - MyTelkomsel: https://apps.apple.com/id/app/mytelkomsel/id651412430
 - Kachimen: https://apps.apple.com/jp/app/id6461690440 (Japan storefront; the short form redirects to the full localized URL)
 - SingHealth EMOS v4 is an internal enterprise app with no public App Store listing. Do not fabricate a link; its card is labeled "Enterprise".
-- Pegipegi, Allianz Inspire, and the Restaurant POS project have no public listing either. Do not fabricate links for them.
+- Pegipegi, Allianz Inspire, MyMeals NUHS, and the Restaurant POS project have no public listing either. Do not fabricate links for them.
 
 ## Other resume facts
 
@@ -134,7 +147,7 @@ Timeline rows are not links; do not add decorative arrows that imply clickabilit
 ## Selected work section copy
 
 - Heading: "Built from scratch, or joined mid-flight." The section deliberately distinguishes products Armadi helped build from the ground up from established apps he joined and contributed to. Do not flatten this back into a single "products built" claim.
-- Each project carries an explicit `badge` shown in the card header: "App Store ↗" for linked apps (Wondr, Livin', MyTelkomsel, Kachimen), "Enterprise" for SingHealth EMOS v4, "Archived" for Pegipegi, "Internal" for Allianz Inspire, "In development" for the Restaurant POS project. Do not derive the badge from whether a link exists.
+- Each project carries an explicit `badge` shown in the card header: "App Store ↗" for linked apps (Wondr, Livin', MyTelkomsel, Kachimen), "Enterprise" for SingHealth EMOS v4, "Archived" for Pegipegi, "Internal" for Allianz Inspire, "In UAT" for MyMeals NUHS, "In development" for the Restaurant POS project. Do not derive the badge from whether a link exists. Badges listed in `UNRELEASED_BADGES` in `app/page.tsx` keep a card out of the "Shipped to production" line.
 - Cards for products joined mid-development state the exact scope in the role line (releases, or version ranges such as "v2.9 – v3.4").
 
 ## Services section copy
@@ -163,7 +176,7 @@ Section "03 / Services" sits between Core capabilities and the contact footer. I
 
 ## Hero metrics
 
-The hero metric strip reads "7+ years delivering mobile products", "6 enterprise product domains", and "7 products shipped to production". The "products shipped" count covers released products only, so the in-development Restaurant POS project is excluded. Update the count when a project actually ships.
+The hero metric strip reads "7+ years delivering mobile products", "6 enterprise product domains", and "7 products shipped to production". The "products shipped" count covers released products only, so MyMeals NUHS (in UAT) and the in-development Restaurant POS project are excluded. Update the count when a project actually ships.
 
 The six domains are banking, insurance, healthcare, telco, travel, and HR tech (Kachimen). They are named once, in the hero intro paragraph, and the metric strip stays numeric so the two never drift apart. Do not list a partial subset of the domains anywhere.
 
@@ -186,7 +199,7 @@ The six domains are banking, insurance, healthcare, telco, travel, and HR tech (
 - Palette: near-black backgrounds, cobalt blue, and electric cyan.
 - Typography: Geist for display/body and Geist Mono for technical labels.
 - The hero is typographic: eyebrow, oversized headline, intro, actions, and a metric column separated by a rule. There is no device mockup. The previous hero rendered an invented banking app with fabricated figures ("System health 99.9%"), which contradicted the evidence-based rule above, so do not reintroduce a simulated product UI.
-- Directly under the hero, a "Shipped to production" line names the released products as plain text, linking the four with public App Store pages. It is derived from the `projects` array, so a product joins it automatically once it has a logo and is no longer badged "In development".
+- Directly under the hero, a "Shipped to production" line names the released products as plain text, linking the four with public App Store pages. It is derived from the `projects` array, so a product joins it automatically once it has a logo and its badge is no longer in `UNRELEASED_BADGES`.
 - Do not use App Store screenshots. They are marketing composites, not app screens: they carry baked-in slogans, brand-coloured backgrounds, pre-drawn device frames, award badges, and in Livin’s case Bank Mandiri’s OJK regulatory disclaimer, which on a personal site would imply an endorsement that does not exist. MyTelkomsel’s current screenshots also show a much later version than the one Armadi worked on.
 - Selected Work leads with the first `FEATURED_COUNT` projects (currently 2) as full width, two column cards: Wondr by BNI and SingHealth EMOS v4, the two Armadi owned end to end. The rest stay in the compact two column grid. Changing `FEATURED_COUNT` is enough to refeature; the orphan-spanning rule adapts on its own.
 - `.projectCard` and `.projectCardFeatured` have equal specificity, so the featured rules must stay after the base card rule in `app/globals.css` or the two column layout silently reverts to flex.
@@ -198,7 +211,7 @@ The six domains are banking, insurance, healthcare, telco, travel, and HR tech (
 - `pegipegi.png` and `allianz.svg` were sourced from Wikimedia Commons, because neither app has a live App Store listing to pull artwork from.
 - The primary navigation sits in a full-bleed sticky bar (`.navBar`) so it stays reachable down a long page. A small inline IntersectionObserver in `app/page.tsx` sets `aria-current` on the nav link for the section in view. Anchor offsets are handled with `scroll-padding-top`, so keep it in sync if the bar height changes.
 - Text below roughly 9px is reserved for the decorative phone mock. Real copy, labels, chips, and dates stay at 9px or larger and at or above a 4.5:1 contrast ratio on their background.
-- Selected Work is a two column grid. When the count after the featured cards is odd the last card gets `projectCardWide` and spans the full row, so no card is left stranded beside an empty cell. Ordering after the featured pair: App Store linked apps first (Livin', MyTelkomsel, Kachimen), then the unlinked ones (Pegipegi, Allianz Inspire, Restaurant POS).
+- Selected Work is a two column grid. When the count after the featured cards is odd the last card gets `projectCardWide` and spans the full row, so no card is left stranded beside an empty cell. Ordering after the featured pair: App Store linked apps first (Livin', MyTelkomsel, Kachimen), then the unlinked ones (Pegipegi, Allianz Inspire, MyMeals NUHS, Restaurant POS).
 - Preserve responsive behavior and `prefers-reduced-motion` support.
 - Do not replace official logos with generated approximations.
 
